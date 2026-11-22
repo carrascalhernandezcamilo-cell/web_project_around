@@ -1,0 +1,28 @@
+{
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "sweetalert2": "^11.26.25"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "name": "web_project_around",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/carrascalhernandezcamilo-cell/web_project_around.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/carrascalhernandezcamilo-cell/web_project_around/issues"
+  },
+  "homepage": "https://github.com/carrascalhernandezcamilo-cell/web_project_around#readme"
+}

@@ -1,0 +1,60 @@
+
+import type SweetAlert from "sweetalert2";
+
+declare const Swal: typeof SweetAlert;
+
+// ESTILO GENERAL DE LAS ALERTAS
+const alertTheme = {
+    background: "#1f1f1f",
+    color: "#ffffff",
+    buttonsStyling: false,
+    customClass: {
+        popup: "around-alert-popup",
+        title: "around-alert-title",
+        htmlContainer: "around-alert-text",
+        confirmButton: "around-alert-confirm",
+        cancelButton: "around-alert-cancel",
+    },
+};
+
+// ALERTA DE ÉXITO
+export function showSuccessAlert(message: string): void {
+    Swal.fire({
+        ...alertTheme,
+        icon: "success",
+        title: "¡Eliminado!",
+        text: message,
+        confirmButtonText: "Aceptar",
+    });
+}
+
+// ALERTA DE ERROR
+export function showErrorAlert(message: string): void {
+    Swal.fire({
+        ...alertTheme,
+        icon: "error",
+        title: "¡Error!",
+        text: message,
+        confirmButtonText: "Aceptar",
+    });
+}
+
+// ALERTA DE CONFIRMACIÓN
+export function showConfirmAlert(
+    message: string,
+    onConfirm: () => void
+): void {
+    Swal.fire({
+        ...alertTheme,
+        title: "¿Estás seguro?",
+        text: message,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, eliminar",
+        cancelButtonText: "Cancelar",
+    }).then((result) => {
+        if (result.isConfirmed) {
+            onConfirm();
+        }
+    });
+}

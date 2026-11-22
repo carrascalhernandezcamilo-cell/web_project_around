@@ -1,0 +1,51 @@
+@import url("../vendor/normalize.css");
+@import url("../vendor/fonts.css");
+
+@import url("../blocks/page.css");
+@import url("../blocks/header.css");
+@import url("../blocks/content.css");
+@import url("../blocks/footer.css");
+@import url("../blocks/profile.css");
+@import url("../blocks/cards.css");
+@import url("../blocks/card.css");
+@import url("../blocks/popup.css");
+
+/* PERSONALIZACIÓN DE SWEETALERT2 */
+
+.around-alert-popup {
+    background-color: #1f1f1f !important;
+    color: #ffffff !important;
+    border: 1px solid #414141;
+    border-radius: 12px;
+}
+
+.around-alert-title,
+.around-alert-text {
+    color: #ffffff !important;
+}
+
+.around-alert-confirm {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+
+.around-alert-cancel {
+    background-color: #555555 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-weight: 600;
+}
+
+.around-alert-confirm:hover {
+    background-color: #dddddd !important;
+}
+
+.around-alert-cancel:hover {
+    background-color: #707070 !important;
+}
