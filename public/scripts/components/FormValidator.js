@@ -3,8 +3,13 @@ export default class FormValidator {
         this._config = config;
         this._formElement = formElement;
         this._inputList = this._formElement.querySelectorAll(this._config.inputSelector);
-        this._submitButton = this._formElement.querySelector(this._config.submitButtonSelector);
+        const submitButton = this._formElement.querySelector(this._config.submitButtonSelector);
+        if (!(submitButton instanceof HTMLButtonElement)) {
+            throw new Error("No se encontró el botón de envío del formulario.");
+        }
+        this._submitButton = submitButton;
     }
+    // MOSTRAR ERROR DE VALIDACIÓN
     _showInputError(input) {
         const errorElement = this._formElement.querySelector(`.${input.name}-input-error`);
         if (!errorElement) {
@@ -15,6 +20,7 @@ export default class FormValidator {
         errorElement.classList.add(this._config.errorClass);
         input.classList.add(this._config.inputErrorClass);
     }
+    // OCULTAR ERROR DE VALIDACIÓN
     _hideInputError(input) {
         const errorElement = this._formElement.querySelector(`.${input.name}-input-error`);
         input.classList.remove(this._config.inputErrorClass);
@@ -25,6 +31,7 @@ export default class FormValidator {
         errorElement.textContent = "";
         errorElement.classList.remove(this._config.errorClass);
     }
+    // COMPROBAR SI UN CAMPO ES VÁLIDO
     _checkInputValidity(input) {
         if (!input.validity.valid) {
             this._showInputError(input);
@@ -33,32 +40,31 @@ export default class FormValidator {
             this._hideInputError(input);
         }
     }
+    // COMPROBAR SI EXISTEN CAMPOS INVÁLIDOS
     _hasInvalidInput() {
         return Array.from(this._inputList).some((input) => !input.validity.valid);
     }
+    // ACTIVAR O DESACTIVAR EL BOTÓN
     _toggleButtonState() {
-        if (this._hasInvalidInput()) {
-            this._submitButton.disabled = true;
-            this._submitButton.classList.add(this._config.inactiveButtonClass);
-        }
-        else {
-            this._submitButton.disabled = false;
-            this._submitButton.classList.remove(this._config.inactiveButtonClass);
-        }
+        const hasInvalidInput = this._hasInvalidInput();
+        this._submitButton.disabled = hasInvalidInput;
+        this._submitButton.classList.toggle(this._config.inactiveButtonClass, hasInvalidInput);
     }
+    // CONFIGURAR EVENTOS DE LOS CAMPOS
     _setEventListeners() {
         this._toggleButtonState();
         this._inputList.forEach((input) => {
-            input.addEventListener("input", (event) => {
-                const target = event.target;
-                this._checkInputValidity(target);
+            input.addEventListener("input", () => {
+                this._checkInputValidity(input);
                 this._toggleButtonState();
             });
         });
     }
+    // ACTIVAR VALIDACIÓN
     enableValidation() {
         this._setEventListeners();
     }
+    // RESTABLECER VALIDACIONES
     resetValidation() {
         this._inputList.forEach((input) => {
             this._hideInputError(input);

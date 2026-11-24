@@ -1,3 +1,4 @@
+
 .popup {
   font-family: "Inter", Arial, sans-serif;
   align-items: center;
@@ -9,6 +10,10 @@
   bottom: 0;
   right: 0;
   display: none;
+}
+
+.popup_is-opened {
+  display: flex;
 }
 
 .popup__button {
@@ -29,6 +34,14 @@
 .popup__button:hover {
   background: rgba(0, 0, 0, 0.8);
   cursor: pointer;
+}
+
+.popup__button:disabled {
+  background-color: #e5e5e5;
+  color: #b8b8b8;
+  border: 1px solid #b8b8b8;
+  cursor: default;
+  pointer-events: none;
 }
 
 .popup__close {
@@ -87,10 +100,7 @@
   line-height: 30px;
 }
 
-.popup_is-opened {
-  display: flex;
-}
-
+/* IMAGEN GRANDE */
 
 .popup__content_content_image {
   max-width: 75vw;
@@ -113,8 +123,6 @@
   cursor: default;
 }
 
-
-
 .popup__caption {
   font-size: 12px;
   line-height: 15px;
@@ -125,7 +133,7 @@
   margin: 0;
 }
 
-
+/* TARJETAS */
 
 .card {
   transition: transform 0.2s ease;
@@ -136,6 +144,27 @@
   cursor: pointer;
 }
 
+/* MENSAJES DE ERROR */
+
+.popup__input-error {
+  display: none;
+  color: #ff0000;
+  font-size: 12px;
+  line-height: 15px;
+  margin-top: 5px;
+}
+
+.popup__input-error_active {
+  display: block;
+}
+
+/* INPUT CON ERROR */
+
+.popup__input_type_error {
+  border-bottom: 1px solid #ff0000;
+}
+
+/* RESPONSIVE */
 
 @media screen and (max-width: 544px) {
   .popup {
@@ -176,84 +205,4 @@
     max-width: 75vw;
     padding: 0;
   }
-}
-
-/* ======================================================
-   MENSAJES DE ERROR DEL FORMULARIO
-   ====================================================== */
-
-/*
-  Los mensajes están ocultos inicialmente.
-*/
-.popup__input-error {
-  display: none;
-  color: #ff0000;
-  font-size: 12px;
-  line-height: 15px;
-  margin-top: 5px;
-}
-
-
-/*
-  JavaScript agrega esta clase cuando
-  el campo tiene un error.
-*/
-.popup__input-error_active {
-  display: block;
-}
-
-
-/* ======================================================
-   INPUT CON ERROR
-   ====================================================== */
-
-/*
-  Cuando el campo no cumple las reglas,
-  JavaScript agrega esta clase.
-*/
-.popup__input_type_error {
-  border-bottom: 1px solid #ff0000;
-}
-
-
-/* ======================================================
-   BOTÓN GUARDAR DESACTIVADO
-   ====================================================== */
-
-/*
-  Cuando Guardar está disabled,
-  usamos los colores indicados para
-  el botón inactivo.
-*/
-.popup__button:disabled {
-  background-color: #e5e5e5;
-  color: #b8b8b8;
-  border: 1px solid #b8b8b8;
-  cursor: default;
-  pointer-events: none;
-}
-
-
-.popup__input-error {
-  display: none;
-  color: #ff0000;
-  font-size: 12px;
-  line-height: 15px;
-  margin-top: 5px;
-}
-
-.popup__input-error_active {
-  display: block;
-}
-
-.popup__input_type_error {
-  border-bottom: 1px solid #ff0000;
-}
-
-.popup__button:disabled {
-  background-color: #e5e5e5;
-  color: #b8b8b8;
-  border: 1px solid #b8b8b8;
-  cursor: default;
-  pointer-events: none;
 }

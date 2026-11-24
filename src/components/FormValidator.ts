@@ -21,28 +21,35 @@ export default class FormValidator {
             this._config.inputSelector
         );
 
-        this._submitButton = this._formElement.querySelector(
+        const submitButton = this._formElement.querySelector(
             this._config.submitButtonSelector
-        ) as HTMLButtonElement;
+        );
+
+        if (!(submitButton instanceof HTMLButtonElement)) {
+            throw new Error("No se encontró el botón de envío del formulario.");
+        }
+
+        this._submitButton = submitButton;
     }
 
+    // MOSTRAR ERROR DE VALIDACIÓN
     private _showInputError(input: HTMLInputElement): void {
         const errorElement = this._formElement.querySelector(
             `.${input.name}-input-error`
         ) as HTMLElement | null;
 
         if (!errorElement) {
-            console.error(
-                `No se encontró el mensaje de error para: ${input.name}`
-            );
+            console.error(`No se encontró el mensaje de error para: ${input.name}`);
             return;
         }
 
         errorElement.textContent = input.validationMessage;
         errorElement.classList.add(this._config.errorClass);
+
         input.classList.add(this._config.inputErrorClass);
     }
 
+    // OCULTAR ERROR DE VALIDACIÓN
     private _hideInputError(input: HTMLInputElement): void {
         const errorElement = this._formElement.querySelector(
             `.${input.name}-input-error`
@@ -51,9 +58,7 @@ export default class FormValidator {
         input.classList.remove(this._config.inputErrorClass);
 
         if (!errorElement) {
-            console.error(
-                `No se encontró el mensaje de error para: ${input.name}`
-            );
+            console.error(`No se encontró el mensaje de error para: ${input.name}`);
             return;
         }
 
@@ -61,6 +66,7 @@ export default class FormValidator {
         errorElement.classList.remove(this._config.errorClass);
     }
 
+    // COMPROBAR SI UN CAMPO ES VÁLIDO
     private _checkInputValidity(input: HTMLInputElement): void {
         if (!input.validity.valid) {
             this._showInputError(input);
@@ -69,45 +75,43 @@ export default class FormValidator {
         }
     }
 
+    // COMPROBAR SI EXISTEN CAMPOS INVÁLIDOS
     private _hasInvalidInput(): boolean {
         return Array.from(this._inputList).some(
             (input) => !input.validity.valid
         );
     }
 
+    // ACTIVAR O DESACTIVAR EL BOTÓN
     private _toggleButtonState(): void {
-        if (this._hasInvalidInput()) {
-            this._submitButton.disabled = true;
+        const hasInvalidInput = this._hasInvalidInput();
 
-            this._submitButton.classList.add(
-                this._config.inactiveButtonClass
-            );
-        } else {
-            this._submitButton.disabled = false;
+        this._submitButton.disabled = hasInvalidInput;
 
-            this._submitButton.classList.remove(
-                this._config.inactiveButtonClass
-            );
-        }
+        this._submitButton.classList.toggle(
+            this._config.inactiveButtonClass,
+            hasInvalidInput
+        );
     }
 
+    // CONFIGURAR EVENTOS DE LOS CAMPOS
     private _setEventListeners(): void {
         this._toggleButtonState();
 
         this._inputList.forEach((input) => {
-            input.addEventListener("input", (event: Event) => {
-                const target = event.target as HTMLInputElement;
-
-                this._checkInputValidity(target);
+            input.addEventListener("input", () => {
+                this._checkInputValidity(input);
                 this._toggleButtonState();
             });
         });
     }
 
+    // ACTIVAR VALIDACIÓN
     public enableValidation(): void {
         this._setEventListeners();
     }
 
+    // RESTABLECER VALIDACIONES
     public resetValidation(): void {
         this._inputList.forEach((input) => {
             this._hideInputError(input);

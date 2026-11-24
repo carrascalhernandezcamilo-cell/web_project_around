@@ -12,8 +12,8 @@ const alertTheme = {
     },
 };
 // ALERTA DE ÉXITO
-export function showSuccessAlert(message) {
-    Swal.fire(Object.assign(Object.assign({}, alertTheme), { icon: "success", title: "¡Eliminado!", text: message, confirmButtonText: "Aceptar" }));
+export function showSuccessAlert(message, title = "¡Eliminado!") {
+    Swal.fire(Object.assign(Object.assign({}, alertTheme), { icon: "success", title: title, text: message, confirmButtonText: "Aceptar" }));
 }
 // ALERTA DE ERROR
 export function showErrorAlert(message) {

@@ -18,11 +18,14 @@ const alertTheme = {
 };
 
 // ALERTA DE ÉXITO
-export function showSuccessAlert(message: string): void {
+export function showSuccessAlert(
+    message: string,
+    title: string = "¡Eliminado!"
+): void {
     Swal.fire({
         ...alertTheme,
         icon: "success",
-        title: "¡Eliminado!",
+        title: title,
         text: message,
         confirmButtonText: "Aceptar",
     });

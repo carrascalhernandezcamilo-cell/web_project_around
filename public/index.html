@@ -155,18 +155,20 @@
               class="popup__input popup__input_type_card-name"
               name="place-name"
               placeholder="Título"
-              required
               type="text"
+              required
+              minlength="2"
+              maxlength="30"
             />
 
             <span class="place-name-input-error popup__input-error"></span>
 
             <input
-              class="popup__input popup__input_type_file"
+              class="popup__input popup__input_type_url"
               id="card-image"
               name="image"
-              type="file"
-              accept="image/*"
+              placeholder="URL de la imagen"
+              type="url"
               required
             />
 
