@@ -4,42 +4,32 @@ import FormValidator from "./components/FormValidator.js";
 import PopupWithForm from "./components/PopupWithForm.js";
 import PopupWithImage from "./components/PopupWithImage.js";
 import UserInfo from "./components/UserInfo.js";
-import { defaultFormConfig, initialCards, profileSelectors, popupSelectors, } from "./utils/constants.js";
+import { defaultFormConfig, initialCards, profileSelectors, popupSelectors } from "./utils/constants.js";
 import { queryRequired } from "./utils/helpers.js";
-import { showSuccessAlert, showErrorAlert, } from "./utils/alerts.js";
-// ==========================================
-// INFORMACIÓN DEL PERFIL
-// ==========================================
+import { showSuccessAlert, showErrorAlert } from "./utils/alerts.js";
+// PERFIL DEL USUARIO
 const userInfo = new UserInfo({
     userNameSelector: profileSelectors.name,
     userAboutSelector: profileSelectors.about,
 });
-// ==========================================
 // POPUP PARA MOSTRAR IMÁGENES
-// ==========================================
 const imagePopup = new PopupWithImage(popupSelectors.image);
 imagePopup.setEventListeners();
-// ==========================================
 // FUNCIÓN PARA CREAR TARJETAS
-// ==========================================
 const createCard = (data) => {
     const card = new Card(data, "#card-template", () => {
         imagePopup.open(data.image, data.title);
     });
     return card.generateCard();
 };
-// ==========================================
 // SECCIÓN DE TARJETAS
-// ==========================================
 const cardSection = new Section({
     data: initialCards,
     renderer: createCard,
     containerSelector: ".cards__list",
 });
 cardSection.renderItems();
-// ==========================================
 // POPUP PARA EDITAR PERFIL
-// ==========================================
 const editProfilePopup = new PopupWithForm(popupSelectors.editProfile, (inputValues) => {
     userInfo.setUserInfo({
         name: inputValues.name,
@@ -49,18 +39,16 @@ const editProfilePopup = new PopupWithForm(popupSelectors.editProfile, (inputVal
     showSuccessAlert("Perfil actualizado correctamente.");
 });
 editProfilePopup.setEventListeners();
-// ==========================================
 // POPUP PARA AGREGAR TARJETAS
-// ==========================================
 const addCardPopup = new PopupWithForm(popupSelectors.addCard, (inputValues) => {
     try {
         const newCard = {
             title: inputValues["place-name"],
-            image: inputValues.image,
+            image: inputValues["image"],
         };
         cardSection.addItem(createCard(newCard));
         addCardPopup.close();
-        showSuccessAlert("Tarjeta creada correctamente.");
+        showSuccessAlert("Tarjeta creada exitosamente.", "¡Creado!");
     }
     catch (error) {
         showErrorAlert("No se pudo crear la tarjeta.");
@@ -68,21 +56,15 @@ const addCardPopup = new PopupWithForm(popupSelectors.addCard, (inputValues) => 
     }
 });
 addCardPopup.setEventListeners();
-// ==========================================
 // VALIDACIÓN DEL FORMULARIO DE PERFIL
-// ==========================================
 const editProfileForm = queryRequired("#edit-profile-form");
 const editProfileValidator = new FormValidator(defaultFormConfig, editProfileForm);
 editProfileValidator.enableValidation();
-// ==========================================
 // VALIDACIÓN DEL FORMULARIO DE TARJETAS
-// ==========================================
 const addCardForm = queryRequired("#new-card-form");
 const addCardValidator = new FormValidator(defaultFormConfig, addCardForm);
 addCardValidator.enableValidation();
-// ==========================================
-// BOTÓN PARA EDITAR PERFIL
-// ==========================================
+// BOTÓN EDITAR PERFIL
 const editButton = queryRequired(".profile__edit-button");
 editButton.addEventListener("click", () => {
     const userData = userInfo.getUserInfo();
@@ -92,9 +74,7 @@ editButton.addEventListener("click", () => {
     descriptionInput.value = userData.about;
     editProfilePopup.open();
 });
-// ==========================================
-// BOTÓN PARA AGREGAR TARJETAS
-// ==========================================
+// BOTÓN AGREGAR TARJETA
 const addButton = queryRequired(".profile__add-button");
 addButton.addEventListener("click", () => {
     addCardPopup.open();
