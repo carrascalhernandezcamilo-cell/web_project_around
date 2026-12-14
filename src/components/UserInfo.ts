@@ -1,30 +1,35 @@
 
-interface UserData {
-    name: string;
-    about: string;
-}
+import type { UserData } from "../types/api.js";
 
 export default class UserInfo {
-    private userName: HTMLElement;
-    private userAbout: HTMLElement;
+    private _userName: HTMLElement;
+    private _userAbout: HTMLElement;
+    private _userAvatar: HTMLImageElement;
 
-    constructor({ userNameSelector, userAboutSelector }: {
+    constructor({
+        userNameSelector,
+        userAboutSelector,
+        userAvatarSelector,
+    }: {
         userNameSelector: string;
         userAboutSelector: string;
+        userAvatarSelector: string;
     }) {
-        this.userName = document.querySelector(userNameSelector) as HTMLElement;
-        this.userAbout = document.querySelector(userAboutSelector) as HTMLElement;
+        this._userName = document.querySelector(userNameSelector) as HTMLElement;
+        this._userAbout = document.querySelector(userAboutSelector) as HTMLElement;
+        this._userAvatar = document.querySelector(userAvatarSelector) as HTMLImageElement;
     }
 
-    getUserInfo(): UserData {
+    public getUserInfo() {
         return {
-            name: this.userName.textContent || "",
-            about: this.userAbout.textContent || "",
+            name: this._userName.textContent || "",
+            about: this._userAbout.textContent || "",
         };
     }
 
-    setUserInfo({ name, about }: UserData): void {
-        this.userName.textContent = name;
-        this.userAbout.textContent = about;
+    public setUserInfo(data: UserData): void {
+        this._userName.textContent = data.name;
+        this._userAbout.textContent = data.about;
+        this._userAvatar.src = data.avatar;
     }
 }

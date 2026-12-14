@@ -1,3 +1,4 @@
+import Swal from "sweetalert2";
 // ESTILO GENERAL DE LAS ALERTAS
 const alertTheme = {
     background: "#1f1f1f",
@@ -13,7 +14,7 @@ const alertTheme = {
 };
 // ALERTA DE ÉXITO
 export function showSuccessAlert(message, title = "¡Eliminado!") {
-    Swal.fire(Object.assign(Object.assign({}, alertTheme), { icon: "success", title: title, text: message, confirmButtonText: "Aceptar" }));
+    Swal.fire(Object.assign(Object.assign({}, alertTheme), { icon: "success", title, text: message, confirmButtonText: "Aceptar" }));
 }
 // ALERTA DE ERROR
 export function showErrorAlert(message) {

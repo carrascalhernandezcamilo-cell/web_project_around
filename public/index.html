@@ -1,4 +1,4 @@
-
+```html
 <!doctype html>
 <html lang="es">
   <head>
@@ -12,6 +12,7 @@
   <body class="page">
     <div class="page__content">
 
+      <!-- HEADER -->
       <header class="header page__section">
         <img
           alt="Logotipo Around The U.S."
@@ -24,11 +25,19 @@
 
         <!-- PERFIL DEL USUARIO -->
         <section class="profile page__section">
-          <img
-            class="profile__image"
-            src="./images/avatar.jpg"
-            alt="Avatar"
-          />
+          <div class="profile__avatar-container">
+            <img
+              class="profile__image"
+              src="./images/avatar.jpg"
+              alt="Avatar"
+            />
+
+            <button
+              class="profile__avatar-edit"
+              type="button"
+              aria-label="Editar foto de perfil"
+            ></button>
+          </div>
 
           <div class="profile__info">
             <h1 class="profile__title">Jacques Cousteau</h1>
@@ -83,15 +92,9 @@
         </li>
       </template>
 
-      <!-- FOOTER -->
-      <footer class="footer page__section">
-        <p class="footer__copyright">© 2025 Around The U.S.</p>
-      </footer>
-
       <!-- POPUP EDITAR PERFIL -->
       <div class="popup" id="edit-popup">
         <div class="popup__content">
-
           <button
             aria-label="Cerrar ventana emergente"
             class="popup__close"
@@ -101,7 +104,6 @@
           <h3 class="popup__title">Editar perfil</h3>
 
           <form class="popup__form" id="edit-profile-form">
-
             <input
               class="popup__input popup__input_type_name"
               name="name"
@@ -126,13 +128,9 @@
 
             <span class="description-input-error popup__input-error"></span>
 
-            <button
-              class="button popup__button"
-              type="submit"
-            >
+            <button class="button popup__button" type="submit">
               Guardar
             </button>
-
           </form>
         </div>
       </div>
@@ -140,7 +138,6 @@
       <!-- POPUP NUEVA TARJETA -->
       <div class="popup" id="new-card-popup">
         <div class="popup__content">
-
           <button
             aria-label="Cerrar ventana emergente"
             class="popup__close"
@@ -150,7 +147,6 @@
           <h3 class="popup__title">Nuevo lugar</h3>
 
           <form class="popup__form" id="new-card-form">
-
             <input
               class="popup__input popup__input_type_card-name"
               name="place-name"
@@ -174,13 +170,9 @@
 
             <span class="image-input-error popup__input-error"></span>
 
-            <button
-              class="button popup__button"
-              type="submit"
-            >
+            <button class="button popup__button" type="submit">
               Crear
             </button>
-
           </form>
         </div>
       </div>
@@ -188,7 +180,6 @@
       <!-- POPUP IMAGEN GRANDE -->
       <div class="popup" id="image-popup">
         <div class="popup__content popup__content_content_image">
-
           <button
             aria-label="Cerrar ventana emergente"
             class="popup__close"
@@ -202,17 +193,68 @@
           />
 
           <p class="popup__caption"></p>
-
         </div>
       </div>
 
+      <!-- POPUP ELIMINAR TARJETA -->
+      <div class="popup" id="delete-popup">
+        <div class="popup__content">
+          <button
+            class="popup__close"
+            type="button"
+            aria-label="Cerrar"
+          ></button>
+
+          <h3 class="popup__title">¿Estás seguro?</h3>
+
+          <button
+            class="button popup__button"
+            type="button"
+          >
+            Sí
+          </button>
+        </div>
+      </div>
+
+      <!-- POPUP ACTUALIZAR AVATAR -->
+      <div class="popup" id="avatar-popup">
+        <div class="popup__content">
+          <button
+            class="popup__close"
+            type="button"
+            aria-label="Cerrar"
+          ></button>
+
+          <h3 class="popup__title">Actualizar foto de perfil</h3>
+
+          <form class="popup__form" id="avatar-form">
+            <input
+              class="popup__input"
+              name="avatar"
+              type="url"
+              placeholder="Enlace de la imagen"
+              required
+            />
+
+            <span class="avatar-input-error popup__input-error"></span>
+
+            <button class="button popup__button" type="submit">
+              Guardar
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="footer page__section">
+        <p class="footer__copyright">© 2025 Around The U.S.</p>
+      </footer>
+
     </div>
 
-    <!-- SWEETALERT2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <!-- JAVASCRIPT COMPILADO -->
-    <script type="module" src="./scripts/Index.js"></script>
+    <!-- JAVASCRIPT COMPILADO CON ESBUILD -->
+    <script src="./scripts/index.js"></script>
 
   </body>
 </html>
+```

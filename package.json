@@ -1,12 +1,14 @@
 {
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch"
-  },
+    "build": "esbuild src/Index.ts --bundle --outfile=public/scripts/Index.js --platform=browser",
+    "watch": "esbuild src/Index.ts --bundle --outfile=public/scripts/Index.js --platform=browser --watch",
+    "check": "tsc --noEmit"
+},
   "dependencies": {
-    "sweetalert2": "^11.26.25"
+    "sweetalert2": "^11.26.27"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   },
   "name": "web_project_around",

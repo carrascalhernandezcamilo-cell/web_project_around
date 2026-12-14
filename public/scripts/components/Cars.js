@@ -1,45 +1,69 @@
-import { showConfirmAlert, showSuccessAlert, } from "../utils/alerts.js";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+import { showErrorAlert } from "../utils/alerts.js";
 export default class Card {
-    constructor(data, templateSelector, handleCardClick) {
+    constructor(data, templateSelector, handleCardClick, handleLike, handleDelete, currentUserId) {
         this._data = data;
         this._templateSelector = templateSelector;
         this._handleCardClick = handleCardClick;
+        this._handleLike = handleLike;
+        this._handleDelete = handleDelete;
+        this._currentUserId = currentUserId;
     }
     _getTemplate() {
-        var _a;
         const template = document.querySelector(this._templateSelector);
-        const cardElement = (_a = template.content
-            .querySelector(".card")) === null || _a === void 0 ? void 0 : _a.cloneNode(true);
-        return cardElement;
+        return template.content.querySelector(".card")
+            .cloneNode(true);
     }
-    _setEventListeners(cardElement) {
-        const likeButton = cardElement.querySelector(".card__like-button");
-        const deleteButton = cardElement.querySelector(".card__delete-button");
-        const cardImage = cardElement.querySelector(".card__image");
-        likeButton.addEventListener("click", () => {
-            likeButton.classList.toggle("card__like-button_is-active");
-        });
-        cardImage.addEventListener("click", () => {
-            this._handleCardClick();
-        });
-        deleteButton.addEventListener("click", () => {
-            showConfirmAlert("¿Estás seguro de que quieres eliminar esta tarjeta?", () => {
-                cardElement.remove();
-                showSuccessAlert("Se eliminó correctamente.");
-            });
-        });
+    _setEventListeners(element) {
+        const likeButton = element.querySelector(".card__like-button");
+        const deleteButton = element.querySelector(".card__delete-button");
+        const image = element.querySelector(".card__image");
+        likeButton.classList.toggle("card__like-button_is-active", this._data.isLiked);
+        likeButton.addEventListener("click", () => __awaiter(this, void 0, void 0, function* () {
+            try {
+                const updatedCard = yield this._handleLike(this._data._id, !this._data.isLiked);
+                this._data = updatedCard;
+                likeButton.classList.toggle("card__like-button_is-active", updatedCard.isLiked);
+            }
+            catch (error) {
+                console.error(error);
+                showErrorAlert("No se pudo actualizar el like.");
+            }
+        }));
+        image.addEventListener("click", this._handleCardClick);
+        if (this._data.owner !== this._currentUserId) {
+            deleteButton.remove();
+        }
+        else {
+            deleteButton.addEventListener("click", () => __awaiter(this, void 0, void 0, function* () {
+                try {
+                    yield this._handleDelete(this._data._id);
+                    element.remove();
+                }
+                catch (error) {
+                    console.error(error);
+                    showErrorAlert("No se pudo eliminar la tarjeta.");
+                }
+            }));
+        }
     }
     generateCard() {
-        const cardElement = this._getTemplate();
-        const cardImage = cardElement.querySelector(".card__image");
-        const cardTitle = cardElement.querySelector(".card__title");
-        cardTitle.textContent = this._data.title;
-        cardImage.src = this._data.image;
-        cardImage.alt = this._data.title;
-        if (this._data.id) {
-            cardElement.dataset.id = this._data.id;
-        }
-        this._setEventListeners(cardElement);
-        return cardElement;
+        const element = this._getTemplate();
+        const image = element.querySelector(".card__image");
+        const title = element.querySelector(".card__title");
+        title.textContent = this._data.name;
+        image.src = this._data.link;
+        image.alt = this._data.name;
+        element.dataset.id = this._data._id;
+        this._setEventListeners(element);
+        return element;
     }
 }

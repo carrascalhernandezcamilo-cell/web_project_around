@@ -1,28 +1,29 @@
 
-import {
-    showConfirmAlert,
-    showSuccessAlert,
-} from "../utils/alerts.js";
-
-export interface CardData {
-    title: string;
-    image: string;
-    id?: string;
-}
+import type { CardData } from "../types/api.js";
+import { showErrorAlert } from "../utils/alerts.js";
 
 export default class Card {
     private _data: CardData;
     private _templateSelector: string;
     private _handleCardClick: () => void;
+    private _handleLike: (id: string, liked: boolean) => Promise<CardData>;
+    private _handleDelete: (id: string) => Promise<void>;
+    private _currentUserId: string;
 
     constructor(
         data: CardData,
         templateSelector: string,
-        handleCardClick: () => void
+        handleCardClick: () => void,
+        handleLike: (id: string, liked: boolean) => Promise<CardData>,
+        handleDelete: (id: string) => Promise<void>,
+        currentUserId: string
     ) {
         this._data = data;
         this._templateSelector = templateSelector;
         this._handleCardClick = handleCardClick;
+        this._handleLike = handleLike;
+        this._handleDelete = handleDelete;
+        this._currentUserId = currentUserId;
     }
 
     private _getTemplate(): HTMLElement {
@@ -30,71 +31,83 @@ export default class Card {
             this._templateSelector
         ) as HTMLTemplateElement;
 
-        const cardElement = template.content
-            .querySelector(".card")
-            ?.cloneNode(true) as HTMLElement;
-
-        return cardElement;
+        return template.content.querySelector(".card")!
+            .cloneNode(true) as HTMLElement;
     }
 
-    private _setEventListeners(cardElement: HTMLElement): void {
-        const likeButton = cardElement.querySelector(
+    private _setEventListeners(element: HTMLElement): void {
+        const likeButton = element.querySelector(
             ".card__like-button"
         ) as HTMLButtonElement;
 
-        const deleteButton = cardElement.querySelector(
+        const deleteButton = element.querySelector(
             ".card__delete-button"
         ) as HTMLButtonElement;
 
-        const cardImage = cardElement.querySelector(
+        const image = element.querySelector(
             ".card__image"
         ) as HTMLImageElement;
 
-        likeButton.addEventListener("click", () => {
-            likeButton.classList.toggle(
-                "card__like-button_is-active"
-            );
+        likeButton.classList.toggle(
+            "card__like-button_is-active",
+            this._data.isLiked
+        );
+
+        likeButton.addEventListener("click", async () => {
+            try {
+                const updatedCard = await this._handleLike(
+                    this._data._id,
+                    !this._data.isLiked
+                );
+
+                this._data = updatedCard;
+
+                likeButton.classList.toggle(
+                    "card__like-button_is-active",
+                    updatedCard.isLiked
+                );
+            } catch (error) {
+                console.error(error);
+                showErrorAlert("No se pudo actualizar el like.");
+            }
         });
 
-        cardImage.addEventListener("click", () => {
-            this._handleCardClick();
-        });
+        image.addEventListener("click", this._handleCardClick);
 
-        deleteButton.addEventListener("click", () => {
-            showConfirmAlert(
-                "¿Estás seguro de que quieres eliminar esta tarjeta?",
-                () => {
-                    cardElement.remove();
-
-                    showSuccessAlert(
-                        "Se eliminó correctamente."
-                    );
+        if (this._data.owner !== this._currentUserId) {
+            deleteButton.remove();
+        } else {
+            deleteButton.addEventListener("click", async () => {
+                try {
+                    await this._handleDelete(this._data._id);
+                    element.remove();
+                } catch (error) {
+                    console.error(error);
+                    showErrorAlert("No se pudo eliminar la tarjeta.");
                 }
-            );
-        });
+            });
+        }
     }
 
     public generateCard(): HTMLElement {
-        const cardElement = this._getTemplate();
+        const element = this._getTemplate();
 
-        const cardImage = cardElement.querySelector(
+        const image = element.querySelector(
             ".card__image"
         ) as HTMLImageElement;
 
-        const cardTitle = cardElement.querySelector(
+        const title = element.querySelector(
             ".card__title"
         ) as HTMLElement;
 
-        cardTitle.textContent = this._data.title;
-        cardImage.src = this._data.image;
-        cardImage.alt = this._data.title;
+        title.textContent = this._data.name;
+        image.src = this._data.link;
+        image.alt = this._data.name;
 
-        if (this._data.id) {
-            cardElement.dataset.id = this._data.id;
-        }
+        element.dataset.id = this._data._id;
 
-        this._setEventListeners(cardElement);
+        this._setEventListeners(element);
 
-        return cardElement;
+        return element;
     }
 }

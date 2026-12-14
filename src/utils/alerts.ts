@@ -1,13 +1,13 @@
 
-import type SweetAlert from "sweetalert2";
+import Swal from "sweetalert2";
 
-declare const Swal: typeof SweetAlert;
-
-// ESTILO GENERAL DE LAS ALERTAS
+// CONFIGURACIÓN GENERAL
 const alertTheme = {
     background: "#1f1f1f",
     color: "#ffffff",
     buttonsStyling: false,
+    heightAuto: false,
+
     customClass: {
         popup: "around-alert-popup",
         title: "around-alert-title",
@@ -25,9 +25,11 @@ export function showSuccessAlert(
     Swal.fire({
         ...alertTheme,
         icon: "success",
-        title: title,
+        title,
         text: message,
-        confirmButtonText: "Aceptar",
+        timer: 2500,
+        timerProgressBar: true,
+        showConfirmButton: false,
     });
 }
 
@@ -39,6 +41,7 @@ export function showErrorAlert(message: string): void {
         title: "¡Error!",
         text: message,
         confirmButtonText: "Aceptar",
+        showConfirmButton: true,
     });
 }
 

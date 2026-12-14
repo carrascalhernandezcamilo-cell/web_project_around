@@ -1,38 +1,44 @@
 
-type RendererFunction = (item: any) => HTMLElement;
+type RendererFunction<T> = (item: T) => HTMLElement;
 
-interface SectionProps {
-    data: any[];
-    renderer: RendererFunction;
+interface SectionProps<T> {
+    data: T[];
+    renderer: RendererFunction<T>;
     containerSelector: string;
 }
 
-export default class Section {
-    private renderedItems: any[];
-    private renderer: RendererFunction;
-    private container: HTMLElement;
+export default class Section<T> {
+    private _renderedItems: T[];
+    private _renderer: RendererFunction<T>;
+    private _container: HTMLElement;
 
-    constructor({ data, renderer, containerSelector }: SectionProps) {
-        this.renderedItems = data;
-        this.renderer = renderer;
+    constructor({
+        data,
+        renderer,
+        containerSelector,
+    }: SectionProps<T>) {
+        this._renderedItems = data;
+        this._renderer = renderer;
 
         const container = document.querySelector(containerSelector);
 
         if (!container) {
-            throw new Error(`No se encontró el contenedor: ${containerSelector}`);
+            throw new Error(
+                `No se encontró el contenedor: ${containerSelector}`
+            );
         }
 
-        this.container = container as HTMLElement;
+        this._container = container as HTMLElement;
     }
 
     public renderItems(): void {
-        this.renderedItems.forEach((item) => {
-            const element = this.renderer(item);
+        this._renderedItems.forEach((item) => {
+            const element = this._renderer(item);
             this.addItem(element);
         });
     }
 
     public addItem(element: HTMLElement): void {
-        this.container.prepend(element);
+        this._container.prepend(element);
     }
 }
